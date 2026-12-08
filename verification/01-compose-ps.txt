@@ -1,0 +1,6 @@
+$ docker compose ps
+NAME                  IMAGE                                   COMMAND                  SERVICE             CREATED          STATUS                    PORTS
+warehouse-db          postgres:16                             "docker-entrypoint.s…"   db                  53 seconds ago   Up 53 seconds (healthy)   5432/tcp
+warehouse-gateway     warehouse-inventory-gateway             "dotnet Gateway.dll"     gateway             53 seconds ago   Up 47 seconds             0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+warehouse-inventory   warehouse-inventory-inventory-service   "dotnet InventorySer…"   inventory-service   53 seconds ago   Up 47 seconds             8080/tcp
+warehouse-reports     warehouse-inventory-reports-service     "dotnet ReportsServi…"   reports-service     53 seconds ago   Up 47 seconds             8080/tcp

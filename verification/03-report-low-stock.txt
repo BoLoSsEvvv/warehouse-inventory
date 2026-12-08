@@ -1,0 +1,8 @@
+$ curl http://localhost:8080/api/reports/low-stock (отчёт: gateway -> reports-service -> inventory-service)
+{"generatedAt":"2026-12-08T08:28:10.9344231Z","source":"http://inventory-service:8080","lowStockCount":2,"items":[{"sku":"B2","name":"Гайки М6","category":"Крепёж","quantity":5,"minQuantity":30},{"sku":"C3","name":"Шурупы 4x40","category":"Крепёж","quantity":50,"minQuantity":100}]}
+
+$ curl -X PUT http://localhost:8080/api/items/A1 (списываем болты: 120 -> 10, ниже порога 20)
+{"sku":"A1","name":"Болты М6","category":"Крепёж","quantity":10,"minQuantity":20}
+
+$ curl http://localhost:8080/api/reports/low-stock (A1 теперь тоже в отчёте)
+{"generatedAt":"2026-12-08T08:28:10.9819313Z","source":"http://inventory-service:8080","lowStockCount":3,"items":[{"sku":"A1","name":"Болты М6","category":"Крепёж","quantity":10,"minQuantity":20},{"sku":"B2","name":"Гайки М6","category":"Крепёж","quantity":5,"minQuantity":30},{"sku":"C3","name":"Шурупы 4x40","category":"Крепёж","quantity":50,"minQuantity":100}]}

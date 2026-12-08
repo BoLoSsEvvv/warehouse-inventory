@@ -1,0 +1,55 @@
+services:
+  db:
+    image: postgres:16
+    container_name: warehouse-db
+    environment:
+      POSTGRES_DB: warehouse
+      POSTGRES_USER: warehouse
+      POSTGRES_PASSWORD: warehouse
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U warehouse -d warehouse"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - warehouse-net
+
+  inventory-service:
+    build: ./inventory-service
+    container_name: warehouse-inventory
+    environment:
+      ConnectionStrings__Default: "Host=db;Port=5432;Database=warehouse;Username=warehouse;Password=warehouse"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - warehouse-net
+
+  reports-service:
+    build: ./reports-service
+    container_name: warehouse-reports
+    environment:
+      INVENTORY_URL: "http://inventory-service:8080"
+    depends_on:
+      - inventory-service
+    networks:
+      - warehouse-net
+
+  gateway:
+    build: ./gateway
+    container_name: warehouse-gateway
+    ports:
+      - "8080:8080"
+    depends_on:
+      - inventory-service
+      - reports-service
+    networks:
+      - warehouse-net
+
+volumes:
+  db_data:
+
+networks:
+  warehouse-net:

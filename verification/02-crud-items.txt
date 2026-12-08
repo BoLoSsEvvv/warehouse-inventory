@@ -1,0 +1,11 @@
+$ curl http://localhost:8080/health
+{"status":"ok","service":"gateway"}
+
+$ curl -X POST http://localhost:8080/api/items (добавляем товар C3)
+{"sku":"C3","name":"Шурупы 4x40","category":"Крепёж","quantity":50,"minQuantity":100}
+
+$ curl http://localhost:8080/api/items (список товаров)
+[{"sku":"A1","name":"Болты М6","category":"Крепёж","quantity":120,"minQuantity":20},{"sku":"B2","name":"Гайки М6","category":"Крепёж","quantity":5,"minQuantity":30},{"sku":"C3","name":"Шурупы 4x40","category":"Крепёж","quantity":50,"minQuantity":100}]
+
+$ curl http://localhost:8080/api/items/C3 (товар по SKU)
+{"sku":"C3","name":"Шурупы 4x40","category":"Крепёж","quantity":50,"minQuantity":100}

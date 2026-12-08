@@ -1,0 +1,16 @@
+$ docker volume ls (volume db_data)
+local     voice-platform_db_data
+local     warehouse-inventory_db_data
+
+$ docker compose down (останавливаем систему, volume НЕ удаляем)
+ Container warehouse-db Removed 
+ Network warehouse-inventory_warehouse-net Removing 
+ Network warehouse-inventory_warehouse-net Removed 
+
+$ docker compose up -d (поднимаем заново)
+ Container warehouse-reports Started 
+ Container warehouse-gateway Starting 
+ Container warehouse-gateway Started 
+
+$ curl http://localhost:8080/api/items (данные после перезапуска)
+[{"sku":"A1","name":"Болты М6","category":"Крепёж","quantity":10,"minQuantity":20},{"sku":"B2","name":"Гайки М6","category":"Крепёж","quantity":5,"minQuantity":30},{"sku":"C3","name":"Шурупы 4x40","category":"Крепёж","quantity":50,"minQuantity":100}]
